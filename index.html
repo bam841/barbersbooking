@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbershop Booking - Premium Grooming</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --primary-color: #f59e0b;
+            --primary-hover: #d97706;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --error-color: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .booking-container {
+            background-color: var(--surface-color);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 600px;
+            padding: 2.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .service-item:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(245, 158, 11, 0.05);
+        }
+
+        .service-item.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+
+        .service-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .service-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .service-price {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        input[type="text"],
+        input[type="datetime-local"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .payment-section {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .payment-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cc-inputs {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .summary {
+            background-color: rgba(245, 158, 11, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .summary-row.total {
+            font-weight: 700;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed rgba(245, 158, 11, 0.4);
+            font-size: 1.1rem;
+        }
+
+        .summary-row.downpayment {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #000;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="booking-container">
+        <h1>Premium Cuts</h1>
+        <p class="subtitle">Book your premium grooming experience</p>
+
+        <form id="bookingForm" onsubmit="event.preventDefault(); alert('Booking confirmed! Downpayment processed.');">
+            
+            <h2 class="section-title">1. Select Your Service</h2>
+            <div class="service-list">
+                <div class="service-item" onclick="selectService('standard', 30)">
+                    <div class="service-info">
+                        <h3>Standard Haircut</h3>
+                        <p>Our classic based grooming service</p>
+                    </div>
+                    <div class="service-price">$30</div>
+                </div>
+                
+                <div class="service-item" onclick="selectService('special', 45)">
+                    <div class="service-info">
+                        <h3>Special Request</h3>
+                        <p>Advanced styling, fades, & custom designs</p>
+                    </div>
+                    <div class="service-price">$45</div>
+                </div>
+            </div>
+
+            <h2 class="section-title">2. Appointment Details</h2>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label for="datetime">Date & Time</label>
+                <input type="datetime-local" id="datetime" required>
+            </div>
+
+            <h2 class="section-title">3. Payment Details</h2>
+            <div class="payment-section">
+                <p class="payment-info">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                    Credit Card payments accepted securely.
+                </p>
+                <div class="form-group">
+                    <label for="ccName">Name on Card</label>
+                    <input type="text" id="ccName" placeholder="John Doe" required>
+                </div>
+                <div class="cc-inputs">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="ccNum">Card Number</label>
+                        <input type="text" id="ccNum" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="ccExp">Expiry</label>
+                        <input type="text" id="ccExp" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="ccCvc">CVC</label>
+                        <input type="text" id="ccCvc" placeholder="123" maxlength="4" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary hidden" id="orderSummary">
+                <div class="summary-row">
+                    <span>Service: <span id="summaryService">Standard Haircut</span></span>
+                    <span id="summaryPrice">$30.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total Amount</span>
+                    <span id="summaryTotal">$30.00</span>
+                </div>
+                <div class="summary-row downpayment">
+                    <span>50% Downpayment Due Now</span>
+                    <span id="summaryDownpayment">$15.00</span>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                    * The remaining 50% (<span id="summaryRemaining">$15.00</span>) should be paid at the start of your appointment.
+                </p>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn" disabled>
+                Select a service to proceed
+            </button>
+        </form>
+    </div>
+
+    <script>
+        let selectedPrice = 0;
+
+        function selectService(type, price) {
+            // Update UI selection
+            document.querySelectorAll('.service-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+
+            // Update Logic
+            selectedPrice = price;
+            const serviceName = type === 'standard' ? 'Standard Haircut' : 'Special Request';
+            const downpayment = price / 2;
+            const remaining = price - downpayment;
+
+            // Update Summary
+            document.getElementById('summaryService').innerText = serviceName;
+            document.getElementById('summaryPrice').innerText = '$' + price.toFixed(2);
+            document.getElementById('summaryTotal').innerText = '$' + price.toFixed(2);
+            document.getElementById('summaryDownpayment').innerText = '$' + downpayment.toFixed(2);
+            document.getElementById('summaryRemaining').innerText = '$' + remaining.toFixed(2);
+            
+            document.getElementById('orderSummary').classList.remove('hidden');
+            
+            // Update Button
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = false;
+            btn.innerText = `Pay $${downpayment.toFixed(2)} Downpayment`;
+        }
+    </script>
+</body>
+</html>
